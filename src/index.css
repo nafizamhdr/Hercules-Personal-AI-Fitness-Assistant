@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+@import 'tailwindcss';
+
+/* =========================================================================
+   Tailwind v4 theme tokens
+   Exposes our brand palette as utilities: bg-accent, text-muted, border-border, etc.
+   ========================================================================= */
+@theme {
+  --color-bg: #f7f6f3;
+  --color-surface: #ffffff;
+  --color-surface2: #f0eee9;
+  --color-border: #e4e1da;
+  --color-text: #1a1916;
+  --color-muted: #8a8680;
+  --color-accent: #2d6a4f;
+  --color-accent-light: #e8f5ee;
+  --color-accent-dark: #1f4d39;
+  --color-accent2: #c75b2a;
+  --color-warn-bg: #fef3ed;
+
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius-card: 10px;
+
+  --shadow-soft: 0 1px 2px rgba(26, 25, 22, 0.04), 0 2px 8px rgba(26, 25, 22, 0.04);
+  --shadow-lift: 0 2px 6px rgba(26, 25, 22, 0.05), 0 8px 24px rgba(26, 25, 22, 0.06);
+  --shadow-glow-accent: 0 8px 32px rgba(45, 106, 79, 0.18);
+}
+
+/* =========================================================================
+   Plain CSS variables (also kept for direct var() use in inline-style-free
+   custom CSS, gradients, and components that need exact values).
+   ========================================================================= */
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --surface2: #f0eee9;
+  --border: #e4e1da;
+  --text: #1a1916;
+  --muted: #8a8680;
+  --accent: #2d6a4f;
+  --accent-light: #e8f5ee;
+  --accent-dark: #1f4d39;
+  --accent2: #c75b2a;
+  --warn-bg: #fef3ed;
+}
+
+/* =========================================================================
+   Base styles
+   ========================================================================= */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle radial accent on the app background — gives the surface depth
+   without being noisy. Always behind content. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(45, 106, 79, 0.06), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(199, 91, 42, 0.04), transparent 60%);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* =========================================================================
+   Utility classes (CLAUDE.md spec)
+   ========================================================================= */
+@utility font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+@utility border-thin {
+  border: 0.5px solid var(--border);
+}
+
+@utility surface {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Glassmorphism utility — semi-transparent + blur for overlays, toasts,
+   sticky headers, floating cards. */
+@utility glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 0.5px solid rgba(228, 225, 218, 0.7);
+}
+
+/* Hero gradient — accent-tinted, used on featured cards, primary CTAs. */
+@utility gradient-accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #ffffff;
+}
+
+@utility gradient-accent-soft {
+  background: linear-gradient(135deg, var(--accent-light) 0%, #ffffff 100%);
+}
+
+/* Warm gradient for achievements / streak highlights. */
+@utility gradient-warm {
+  background: linear-gradient(135deg, #f4c79b 0%, var(--accent2) 100%);
+  color: #ffffff;
+}
+
+/* =========================================================================
+   Animations
+   ========================================================================= */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility fade-in {
+  animation: fade-in 150ms ease-out both;
+}
+
+@utility slide-up {
+  animation: slide-up 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(228, 225, 218, 0.3) 0%,
+    rgba(228, 225, 218, 0.6) 50%,
+    rgba(228, 225, 218, 0.3) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}

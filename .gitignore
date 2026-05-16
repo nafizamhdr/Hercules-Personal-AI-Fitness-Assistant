@@ -1,0 +1,25 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log
+.env
+.env.local
+
+# Local secrets — never commit
+gemini_api.md
+*.secret
+*.key
+
+# Claude and Project Planning
+.claude/
+CLAUDE.md
+SPRINT-1.md
+SPRINT-2.md
+SPRINT-3.md
+SPRINT-4.md
+SPRINT-5.md
